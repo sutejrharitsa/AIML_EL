@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+data/generated/*.h5
+outputs/checkpoints/*.pt
+outputs/metrics/*
+outputs/figures/*
+outputs/animations/*
+!outputs/**/.gitkeep
