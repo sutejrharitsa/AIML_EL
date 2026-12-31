@@ -21,8 +21,8 @@ from src.utils.config import ensure_directories, load_config
 from src.utils.device import get_device
 
 st.set_page_config(
-    page_title="PINO-FNO // Nonlinear Dynamics & Spectral Telemetry",
-    page_icon="◈",
+    page_title="PINO-FNO // PROPULSION & FLUID TELEMETRY",
+    page_icon="⌖",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -30,27 +30,24 @@ st.set_page_config(
 st.markdown(
     """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
 
 :root {
-  --bg: #060a12;
-  --panel: #0c1322;
-  --panel-2: #10192d;
-  --border: #1d2b44;
-  --border-hi: #2d436b;
-  --ink: #e8eef8;
-  --muted: #8fa3bf;
-  --cyan: #22d3ee;
-  --violet: #8b5cf6;
-  --emerald: #10b981;
-  --amber: #f59e0b;
-  --rose: #f43f5e;
+  --void: #030508;
+  --chamber: #070b12;
+  --panel: #0a1019;
+  --border: #182334;
+  --border-hi: #283b57;
+  --ink: #e8f0fa;
+  --muted: #7c92ae;
+  --cyan: #00e5ff;
+  --amber: #ffb000;
+  --emerald: #00ff9d;
+  --crimson: #ff3355;
 }
 
 .stApp {
-  background: radial-gradient(circle at 18% 0%, rgba(34, 211, 238, 0.08), transparent 36%),
-              radial-gradient(circle at 86% 6%, rgba(139, 92, 246, 0.09), transparent 34%),
-              var(--bg);
+  background: var(--void);
   color: var(--ink);
 }
 
@@ -59,24 +56,24 @@ st.markdown(
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: 0.22;
+  opacity: 0.25;
   background-image:
-    linear-gradient(rgba(56, 82, 125, 0.28) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 82, 125, 0.28) 1px, transparent 1px);
-  background-size: 42px 42px;
-  mask-image: linear-gradient(to bottom, #000 15%, transparent 90%);
+    linear-gradient(rgba(0, 229, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 .main .block-container {
-  max-width: 1520px;
-  padding-top: 1.1rem;
-  padding-bottom: 3.5rem;
+  max-width: 1560px;
+  padding-top: 0.9rem;
+  padding-bottom: 3rem;
 }
 
 h1, h2, h3, h4 {
-  font-family: 'Space Grotesk', 'Inter', sans-serif;
-  letter-spacing: -0.025em;
-  color: var(--ink);
+  font-family: 'Chakra Petch', sans-serif !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #f4f8ff;
 }
 
 p, li, label, .stMarkdown {
@@ -84,223 +81,268 @@ p, li, label, .stMarkdown {
 }
 
 [data-testid="stSidebar"] {
-  background: linear-gradient(180deg, #090f1d 0%, #070b14 100%);
+  background: #05080f;
   border-right: 1px solid var(--border);
 }
 
 [data-testid="stMetric"] {
-  background: linear-gradient(160deg, rgba(16, 25, 45, 0.92), rgba(10, 16, 30, 0.95));
+  background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 15px 16px;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  border-top: 2px solid var(--border-hi);
+  border-radius: 2px;
+  padding: 13px 15px;
+  box-shadow: inset 0 0 24px rgba(0, 229, 255, 0.02);
 }
 
 [data-testid="stMetricLabel"] {
   font-family: 'IBM Plex Mono', monospace !important;
-  font-size: 11px !important;
+  font-size: 10.5px !important;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   color: var(--muted) !important;
 }
 
 [data-testid="stMetricValue"] {
-  font-family: 'Space Grotesk', sans-serif !important;
-  color: var(--ink) !important;
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 1.55rem !important;
+  color: #f4f8ff !important;
 }
 
 [data-baseweb="tab-list"] {
-  gap: 10px;
-  background: var(--panel);
+  gap: 6px;
+  background: var(--chamber);
   border: 1px solid var(--border);
-  padding: 6px;
-  border-radius: 12px;
+  padding: 4px;
+  border-radius: 2px;
 }
 
 [data-baseweb="tab"] {
-  height: 44px;
-  border-radius: 8px;
-  padding: 0 20px;
+  height: 40px;
+  border-radius: 2px;
+  padding: 0 18px;
   font-family: 'IBM Plex Mono', monospace;
   font-weight: 600;
-  font-size: 12px;
-  letter-spacing: 0.04em;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
   color: var(--muted);
 }
 
 [aria-selected="true"] {
-  background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(139, 92, 246, 0.14)) !important;
-  border: 1px solid rgba(34, 211, 238, 0.35) !important;
-  color: #ffffff !important;
+  background: rgba(0, 229, 255, 0.1) !important;
+  border: 1px solid rgba(0, 229, 255, 0.55) !important;
+  color: var(--cyan) !important;
 }
 
-.hero {
+/* MISSION CONTROL HEADER WITH HUD CORNER BRACKETS */
+.hud-header {
   position: relative;
-  padding: 28px 34px;
-  border: 1px solid var(--border-hi);
-  border-radius: 18px;
+  padding: 20px 26px 18px;
   background:
-    radial-gradient(circle at 88% 15%, rgba(34, 211, 238, 0.16), transparent 34%),
-    radial-gradient(circle at 65% 100%, rgba(139, 92, 246, 0.15), transparent 32%),
-    linear-gradient(145deg, rgba(14, 22, 40, 0.96), rgba(8, 13, 24, 0.98));
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  margin-bottom: 18px;
+    linear-gradient(90deg, rgba(0, 229, 255, 0.05) 0%, transparent 45%),
+    var(--chamber);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  margin-bottom: 14px;
 }
 
-.hero h1 {
-  font-size: clamp(1.85rem, 3.4vw, 3.1rem);
-  line-height: 1.05;
-  margin: 0.4rem 0 0.75rem;
-  background: linear-gradient(90deg, #f8fafc 0%, #bae6fd 55%, #c4b5fd 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.hud-header:before, .hud-header:after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--cyan);
+  border-style: solid;
 }
 
-.hero p {
-  max-width: 900px;
-  color: #a9bbd4;
-  font-size: 1.02rem;
-  line-height: 1.62;
-  margin-bottom: 0.4rem;
+.hud-header:before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
 }
 
-.eyebrow, .kicker {
-  font: 600 11px 'IBM Plex Mono', monospace;
-  letter-spacing: 0.16em;
+.hud-header:after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+.hud-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  font: 500 11px 'IBM Plex Mono', monospace;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.hud-sys-id {
   color: var(--cyan);
+  font-weight: 600;
+}
+
+.hud-title {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: clamp(1.65rem, 2.8vw, 2.55rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.05;
+  color: #f4f8ff;
+  margin: 0 0 8px 0;
   text-transform: uppercase;
 }
 
-.kicker {
-  color: #a78bfa;
-  margin-top: 14px;
-  margin-bottom: 4px;
+.hud-sub {
+  color: #9bb0ca;
+  font-size: 0.94rem;
+  max-width: 960px;
+  line-height: 1.55;
+  margin: 0 0 12px 0;
 }
 
-.badge {
-  display: inline-block;
-  margin: 8px 7px 0 0;
-  padding: 5px 11px;
-  border: 1px solid var(--border-hi);
-  border-radius: 999px;
-  background: rgba(12, 19, 34, 0.85);
+.spec-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
   font: 500 11px 'IBM Plex Mono', monospace;
-  color: #cbd5e1;
 }
 
-.badge-live {
-  border-color: rgba(16, 185, 129, 0.45);
-  color: #6ee7b7;
-}
-
-.card {
-  height: 100%;
-  padding: 20px 22px;
+.spec-cell {
+  padding: 4px 10px;
+  background: var(--void);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  background: linear-gradient(165deg, rgba(14, 22, 40, 0.92), rgba(9, 14, 26, 0.96));
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  color: #c2d4eb;
 }
 
-.card h3 {
-  margin: 0.35rem 0 0.55rem;
-  font-size: 1.08rem;
-  color: #f1f5f9;
-}
-
-.card p {
+.spec-cell span {
   color: var(--muted);
-  line-height: 1.58;
-  font-size: 0.92rem;
-  margin-bottom: 0;
+  margin-right: 6px;
 }
 
-.explain-box {
-  padding: 13px 16px;
-  border: 1px solid rgba(34, 211, 238, 0.25);
-  border-left: 3px solid var(--cyan);
-  border-radius: 8px 12px 12px 8px;
-  background: rgba(12, 24, 42, 0.72);
-  color: #cbd5e1;
-  font-size: 0.91rem;
-  line-height: 1.55;
-  margin: 6px 0 12px;
+.spec-nominal {
+  border-color: rgba(0, 255, 157, 0.4);
+  color: var(--emerald);
 }
 
-.explain-box b {
-  color: #f8fafc;
+.section-tag {
+  font: 600 11px 'IBM Plex Mono', monospace;
+  letter-spacing: 0.16em;
+  color: var(--amber);
+  text-transform: uppercase;
+  margin: 14px 0 6px 0;
 }
 
-.formula {
-  padding: 15px 18px;
-  border-left: 3px solid var(--violet);
-  border-radius: 8px 12px 12px 8px;
-  background: rgba(20, 18, 44, 0.75);
-  border-top: 1px solid rgba(139, 92, 246, 0.22);
-  border-right: 1px solid rgba(139, 92, 246, 0.22);
-  border-bottom: 1px solid rgba(139, 92, 246, 0.22);
-  font: 500 13px/1.7 'IBM Plex Mono', monospace;
-  color: #ddd6fe;
+.lab-card {
+  height: 100%;
+  padding: 18px 20px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--cyan);
+  border-radius: 2px;
 }
 
-.notice {
+.lab-card h3 {
+  font-size: 1rem;
+  margin: 6px 0 8px 0;
+  color: #f4f8ff;
+}
+
+.lab-card p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.56;
+  margin: 0;
+}
+
+.lab-note {
+  padding: 11px 15px;
+  background: #060b14;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--amber);
+  border-radius: 2px;
+  color: #bfd0e6;
+  font-size: 0.88rem;
+  line-height: 1.52;
+  margin: 6px 0 12px 0;
+}
+
+.lab-note b {
+  color: #f4f8ff;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.formula-box {
   padding: 14px 18px;
-  border: 1px solid rgba(16, 185, 129, 0.32);
-  background: rgba(10, 32, 28, 0.55);
-  border-radius: 12px;
-  color: #a7f3d0;
-  font-size: 0.92rem;
-  line-height: 1.55;
-}
-
-.sidebar-telemetry {
-  padding: 12px 14px;
+  background: var(--void);
   border: 1px solid var(--border-hi);
-  border-radius: 11px;
-  background: rgba(12, 19, 34, 0.9);
-  font: 12px/1.65 'IBM Plex Mono', monospace;
-  color: #cbd5e1;
+  border-left: 3px solid var(--cyan);
+  border-radius: 2px;
+  font: 500 12.5px/1.75 'IBM Plex Mono', monospace;
+  color: #ccf6ff;
 }
 
-.status-dot {
+.sidebar-hud {
+  padding: 12px 13px;
+  background: var(--void);
+  border: 1px solid var(--border-hi);
+  border-left: 2px solid var(--emerald);
+  border-radius: 2px;
+  font: 11.5px/1.7 'IBM Plex Mono', monospace;
+  color: #c5d6ec;
+}
+
+.pulse-dot {
   display: inline-block;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--emerald);
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
-  margin-right: 8px;
+  box-shadow: 0 0 8px var(--emerald);
+  margin-right: 7px;
 }
 
 .footer {
-  margin-top: 2.5rem;
-  padding-top: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 0.9rem;
   border-top: 1px solid var(--border);
-  font: 11px 'IBM Plex Mono', monospace;
-  letter-spacing: 0.08em;
-  color: #64748b;
+  font: 10.5px 'IBM Plex Mono', monospace;
+  letter-spacing: 0.14em;
+  color: #556a85;
 }
 
 div.stButton > button {
-  border-radius: 10px;
+  border-radius: 2px;
   font-family: 'IBM Plex Mono', monospace;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
   border: 1px solid var(--border-hi);
-  background: var(--panel-2);
+  background: var(--panel);
   color: var(--ink);
+  padding: 0.6rem 1rem;
 }
 
 div.stButton > button[kind="primary"] {
-  background: linear-gradient(100deg, #0891b2, #6d28d9);
-  border: 1px solid rgba(34, 211, 238, 0.45);
-  color: #ffffff;
-  box-shadow: 0 8px 24px rgba(34, 211, 238, 0.2);
+  background: linear-gradient(90deg, rgba(0, 229, 255, 0.16), rgba(0, 255, 157, 0.12));
+  border: 1px solid var(--cyan);
+  color: #f4f8ff;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.16);
 }
 
 div.stButton > button[kind="primary"]:hover {
-  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.35);
-  border-color: var(--cyan);
+  background: rgba(0, 229, 255, 0.24);
+  border-color: #7ef2ff;
+  box-shadow: 0 0 26px rgba(0, 229, 255, 0.3);
 }
 </style>
 """,
@@ -337,41 +379,41 @@ def make_initial_condition(kind, grid, modes, amplitude, seed):
     )
 
 
-def terminal(lines, height=205):
+def telemetry_bus(lines, height=195):
     rows = "".join(
-        f'<div class="line" style="animation-delay:{i * 0.22:.2f}s"><span>›</span> {escape(line)}</div>'
+        f'<div class="line" style="animation-delay:{i * 0.18:.2f}s"><span>[{i + 1:02d}]</span> {escape(line)}</div>'
         for i, line in enumerate(lines)
     )
     st.html(
         f"""
         <style>
-        .shell {{
+        .bus {{
           min-height: {height - 25}px;
-          border: 1px solid #1d2b44;
-          border-radius: 13px;
-          background: linear-gradient(155deg, #070c16, #0b1324);
-          box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
-          color: #cbd5e1;
-          padding: 12px 17px;
-          font: 12.5px/1.68 'IBM Plex Mono', Consolas, monospace;
+          border: 1px solid #182334;
+          border-left: 2px solid #00e5ff;
+          border-radius: 2px;
+          background: #04070d;
+          color: #b7cae0;
+          padding: 11px 16px;
+          font: 12px/1.68 'IBM Plex Mono', Consolas, monospace;
           overflow: hidden;
         }}
-        .bar {{
-          color: #64748b;
-          border-bottom: 1px solid #1a2740;
-          padding-bottom: 7px;
-          margin-bottom: 8px;
-          font-size: 11px;
-          letter-spacing: 0.08em;
+        .bus-hdr {{
+          color: #6b819e;
+          border-bottom: 1px solid #152031;
+          padding-bottom: 6px;
+          margin-bottom: 7px;
+          font-size: 10.5px;
+          letter-spacing: 0.14em;
         }}
-        .lights {{ color: #22d3ee; letter-spacing: 3px; }}
-        .shell .line {{ opacity: 0; white-space: nowrap; animation: reveal 0.24s forwards; }}
-        .shell .line span {{ color: #22d3ee; }}
-        .shell .line:last-child {{ color: #6ee7b7; }}
+        .bus-hdr b {{ color: #00e5ff; }}
+        .bus .line {{ opacity: 0; white-space: nowrap; animation: reveal 0.2s forwards; }}
+        .bus .line span {{ color: #ffb000; margin-right: 6px; }}
+        .bus .line:last-child {{ color: #00ff9d; }}
         @keyframes reveal {{ to {{ opacity: 1; }} }}
         </style>
-        <div class="shell">
-          <div class="bar"><span class="lights">◆ ◆ ◆</span>&nbsp; PINO-FNO // SPECTRAL TELEMETRY BUS</div>
+        <div class="bus">
+          <div class="bus-hdr"><b>SYS//BUS</b> · REAL-TIME SOLVER & SPECTRAL OPERATOR TELEMETRY</div>
           {rows}
         </div>
         """
@@ -380,58 +422,70 @@ def terminal(lines, height=205):
 
 def _camera_eye(preset):
     if preset == "Shockwave profile":
-        return {"x": 0.05, "y": -2.25, "z": 0.45}
+        return {"x": 0.05, "y": -2.25, "z": 0.42}
     if preset == "Spectral top-down":
         return {"x": 0.0, "y": -0.01, "z": 2.45}
-    return {"x": 1.65, "y": -1.65, "z": 0.98}
+    return {"x": 1.62, "y": -1.68, "z": 0.94}
 
 
-def _dark_scene(x_title, y_title, z_title, eye):
+def _chamber_scene(x_title, y_title, z_title, eye):
     return dict(
         xaxis=dict(
             title=x_title,
-            backgroundcolor="#080d18",
-            gridcolor="#1b2942",
+            backgroundcolor="#04070d",
+            gridcolor="#132033",
             showbackground=True,
-            zerolinecolor="#2d436b",
-            color="#94a3b8",
+            zerolinecolor="#243a59",
+            color="#88a0bd",
+            tickfont=dict(family="IBM Plex Mono", size=10),
         ),
         yaxis=dict(
             title=y_title,
-            backgroundcolor="#080d18",
-            gridcolor="#1b2942",
+            backgroundcolor="#04070d",
+            gridcolor="#132033",
             showbackground=True,
-            zerolinecolor="#2d436b",
-            color="#94a3b8",
+            zerolinecolor="#243a59",
+            color="#88a0bd",
+            tickfont=dict(family="IBM Plex Mono", size=10),
         ),
         zaxis=dict(
             title=z_title,
-            backgroundcolor="#0a101e",
-            gridcolor="#1b2942",
+            backgroundcolor="#060a13",
+            gridcolor="#132033",
             showbackground=True,
-            zerolinecolor="#2d436b",
-            color="#94a3b8",
+            zerolinecolor="#243a59",
+            color="#88a0bd",
+            tickfont=dict(family="IBM Plex Mono", size=10),
         ),
         camera={"eye": eye},
-        aspectratio={"x": 1.35, "y": 1.0, "z": 0.65},
+        aspectratio={"x": 1.38, "y": 1.0, "z": 0.64},
     )
 
 
-AERO_SCALE = [
-    [0.00, "#050b18"],
-    [0.22, "#0c3c68"],
-    [0.45, "#06b6d4"],
-    [0.55, "#e0f2fe"],
-    [0.78, "#8b5cf6"],
-    [1.00, "#f43f5e"],
+# Schlieren / Infrared CFD Colormap (Aerospace Wind-Tunnel Palette)
+SCHLIEREN_SCALE = [
+    [0.00, "#02050c"],
+    [0.20, "#062b52"],
+    [0.42, "#00c8e6"],
+    [0.54, "#eaf8ff"],
+    [0.76, "#ff9e00"],
+    [1.00, "#ff1e42"],
 ]
 
-ERROR_SCALE = [
-    [0.00, "#070b14"],
-    [0.25, "#1e1b4b"],
-    [0.55, "#be185d"],
-    [0.80, "#f59e0b"],
-    [1.00, "#fef08a"],
+THERMAL_ERROR_SCALE = [
+    [0.00, "#030508"],
+    [0.22, "#151238"],
+    [0.50, "#b81d4e"],
+    [0.78, "#ffb000"],
+    [1.00, "#fff5cc"],
+]
+
+SHOCK_GRAD_SCALE = [
+    [0.00, "#030508"],
+    [0.25, "#063b47"],
+    [0.55, "#00e5ff"],
+    [0.82, "#ffb000"],
+    [1.00, "#ff3355"],
 ]
 
 
@@ -442,32 +496,39 @@ def plot_3d_manifold(
     camera_preset="Isometric orbit",
     rotate=True,
     colorscale=None,
-    z_title="velocity u(x,t)",
-    height=560,
+    z_title="u(x, t)",
+    height=540,
 ):
-    scale = colorscale or AERO_SCALE
+    scale = colorscale or SCHLIEREN_SCALE
     surface = go.Surface(
         x=grid,
         y=t,
         z=field,
         colorscale=scale,
-        colorbar={"title": z_title, "thickness": 12, "tickfont": {"color": "#94a3b8"}},
-        contours={
-            "z": {"show": True, "usecolormap": True, "project_z": True, "highlightcolor": "#22d3ee"},
-            "x": {"show": True, "color": "rgba(148, 163, 184, 0.12)", "width": 1},
-            "y": {"show": True, "color": "rgba(148, 163, 184, 0.12)", "width": 1},
+        colorbar={
+            "title": z_title,
+            "thickness": 11,
+            "tickfont": {"color": "#88a0bd", "family": "IBM Plex Mono", "size": 10},
         },
-        lighting={"ambient": 0.58, "diffuse": 0.82, "specular": 0.35, "roughness": 0.42},
-        hovertemplate="x=%{x:.3f} rad<br>t=%{y:.3f} s<br>value=%{z:.5f}<extra></extra>",
+        contours={
+            "z": {"show": True, "usecolormap": True, "project_z": True, "highlightcolor": "#00e5ff"},
+            "x": {"show": True, "color": "rgba(0, 229, 255, 0.14)", "width": 1},
+            "y": {"show": True, "color": "rgba(0, 229, 255, 0.14)", "width": 1},
+        },
+        lighting={"ambient": 0.52, "diffuse": 0.85, "specular": 0.42, "roughness": 0.35},
+        hovertemplate="x=%{x:.3f} rad<br>t=%{y:.3f} s<br>val=%{z:.5f}<extra></extra>",
     )
     fig = go.Figure(surface)
     fig.update_layout(
-        title=dict(text=title, font=dict(family="Space Grotesk, sans-serif", size=16, color="#e2e8f0")),
+        title=dict(
+            text=title,
+            font=dict(family="Chakra Petch, sans-serif", size=14, color="#e8f0fa"),
+        ),
         height=height,
-        margin=dict(l=0, r=0, t=52, b=0),
-        paper_bgcolor="rgba(0,0,0,0)",
-        font=dict(color="#cbd5e1"),
-        scene=_dark_scene("space x [rad]", "time t [s]", z_title, _camera_eye(camera_preset)),
+        margin=dict(l=0, r=0, t=46, b=0),
+        paper_bgcolor="#050911",
+        font=dict(color="#b7cae0", family="IBM Plex Mono"),
+        scene=_chamber_scene("SPACE x [rad]", "TIME t [s]", z_title, _camera_eye(camera_preset)),
     )
     if rotate:
         angles = np.linspace(0, 2 * np.pi, 37)
@@ -475,7 +536,7 @@ def plot_3d_manifold(
             go.Frame(
                 name=str(i),
                 layout=go.Layout(
-                    scene_camera={"eye": {"x": 1.95 * np.cos(a), "y": 1.95 * np.sin(a), "z": 0.92}}
+                    scene_camera={"eye": {"x": 1.92 * np.cos(a), "y": 1.92 * np.sin(a), "z": 0.88}}
                 ),
             )
             for i, a in enumerate(angles)
@@ -487,25 +548,25 @@ def plot_3d_manifold(
                     "showactive": False,
                     "x": 0.01,
                     "y": 1.07,
-                    "bgcolor": "#0f172a",
-                    "bordercolor": "#2d436b",
-                    "font": {"color": "#e2e8f0", "size": 11, "family": "IBM Plex Mono"},
+                    "bgcolor": "#070c16",
+                    "bordercolor": "#00e5ff",
+                    "font": {"color": "#00e5ff", "size": 10, "family": "IBM Plex Mono"},
                     "buttons": [
                         {
-                            "label": "▶ AUTO-ORBIT",
+                            "label": "▶ ORBIT",
                             "method": "animate",
                             "args": [
                                 None,
                                 {
-                                    "frame": {"duration": 75, "redraw": False},
-                                    "transition": {"duration": 55},
+                                    "frame": {"duration": 70, "redraw": False},
+                                    "transition": {"duration": 50},
                                     "fromcurrent": True,
                                     "mode": "immediate",
                                 },
                             ],
                         },
                         {
-                            "label": "❚❚ PAUSE",
+                            "label": "❚❚ HOLD",
                             "method": "animate",
                             "args": [
                                 [None],
@@ -519,47 +580,47 @@ def plot_3d_manifold(
     return fig
 
 
-def plot_3d_waterfall(field, grid, title, height=560):
+def plot_3d_waterfall(field, grid, title, height=540):
     fig = go.Figure()
-    indices = np.linspace(0, len(t) - 1, min(9, len(t)), dtype=int)
+    indices = np.linspace(0, len(t) - 1, min(10, len(t)), dtype=int)
     palette = [
-        "#22d3ee",
-        "#38bdf8",
-        "#60a5fa",
-        "#818cf8",
-        "#8b5cf6",
-        "#a855f7",
-        "#c084fc",
-        "#e879f9",
-        "#f43f5e",
+        "#00e5ff",
+        "#00f0d4",
+        "#00ff9d",
+        "#78ff6b",
+        "#d4ff33",
+        "#ffd000",
+        "#ff9e00",
+        "#ff6a00",
+        "#ff3355",
+        "#ff1e42",
     ]
     for c_idx, idx in enumerate(indices):
         ti = np.full_like(grid, t[idx])
-        color = palette[c_idx % len(palette)]
         fig.add_trace(
             go.Scatter3d(
                 x=grid,
                 y=ti,
                 z=field[idx],
                 mode="lines",
-                name=f"t = {t[idx]:.2f}s",
-                line=dict(color=color, width=5),
+                name=f"t={t[idx]:.2f}s",
+                line=dict(color=palette[c_idx % len(palette)], width=4.5),
                 hovertemplate="x=%{x:.3f}<br>t=%{y:.2f}s<br>u=%{z:.4f}<extra></extra>",
             )
         )
     fig.update_layout(
-        title=dict(text=title, font=dict(family="Space Grotesk, sans-serif", size=15, color="#e2e8f0")),
+        title=dict(text=title, font=dict(family="Chakra Petch, sans-serif", size=14, color="#e8f0fa")),
         height=height,
-        margin=dict(l=0, r=0, t=52, b=0),
-        paper_bgcolor="rgba(0,0,0,0)",
-        font=dict(color="#cbd5e1"),
+        margin=dict(l=0, r=0, t=46, b=0),
+        paper_bgcolor="#050911",
+        font=dict(color="#b7cae0", family="IBM Plex Mono"),
         showlegend=False,
-        scene=_dark_scene("space x [rad]", "time t [s]", "u(x, t)", {"x": 1.75, "y": -1.55, "z": 0.78}),
+        scene=_chamber_scene("SPACE x [rad]", "TIME t [s]", "u(x, t)", {"x": 1.75, "y": -1.55, "z": 0.74}),
     )
     return fig
 
 
-def plot_3d_spectral_cascade(field, grid, title, height=520):
+def plot_3d_spectral_cascade(field, grid, title, height=500):
     spectrum = np.abs(np.fft.rfft(field, axis=-1)) / len(grid)
     log_spec = np.log10(spectrum + 1e-6)
     k_modes = np.arange(spectrum.shape[1])
@@ -569,19 +630,23 @@ def plot_3d_spectral_cascade(field, grid, title, height=520):
             x=k_modes[:max_k],
             y=t,
             z=log_spec[:, :max_k],
-            colorscale="Turbo",
-            colorbar={"title": "log10 |Û(k,t)|", "thickness": 12, "tickfont": {"color": "#94a3b8"}},
+            colorscale=SHOCK_GRAD_SCALE,
+            colorbar={
+                "title": "log10|Û|",
+                "thickness": 11,
+                "tickfont": {"color": "#88a0bd", "family": "IBM Plex Mono", "size": 10},
+            },
             contours={"z": {"show": True, "usecolormap": True, "project_z": True}},
             hovertemplate="mode k=%{x}<br>t=%{y:.2f}s<br>log10(amp)=%{z:.3f}<extra></extra>",
         )
     )
     fig.update_layout(
-        title=dict(text=title, font=dict(family="Space Grotesk, sans-serif", size=16, color="#e2e8f0")),
+        title=dict(text=title, font=dict(family="Chakra Petch, sans-serif", size=14, color="#e8f0fa")),
         height=height,
-        margin=dict(l=0, r=0, t=50, b=0),
-        paper_bgcolor="rgba(0,0,0,0)",
-        font=dict(color="#cbd5e1"),
-        scene=_dark_scene("wavenumber k", "time t [s]", "log10 |Û(k,t)|", {"x": 1.65, "y": -1.65, "z": 0.9}),
+        margin=dict(l=0, r=0, t=46, b=0),
+        paper_bgcolor="#050911",
+        font=dict(color="#b7cae0", family="IBM Plex Mono"),
+        scene=_chamber_scene("WAVENUMBER k", "TIME t [s]", "log10 |Û(k,t)|", {"x": 1.65, "y": -1.65, "z": 0.88}),
     )
     return fig
 
@@ -589,9 +654,9 @@ def plot_3d_spectral_cascade(field, grid, title, height=520):
 def plot_energy_conservation(truth, preds, grid):
     dx = float(grid[1] - grid[0])
     fig = go.Figure()
-    series = [("Numerical truth", truth, "#10b981", 3.5)] + [
+    series = [("NUMERICAL TRUTH", truth, "#00ff9d", 3.5)] + [
         (name.upper(), preds[name], col, 2.2)
-        for name, col in (("cnn", "#f59e0b"), ("fno", "#22d3ee"), ("pino", "#8b5cf6"))
+        for name, col in (("cnn", "#ffb000"), ("fno", "#00e5ff"), ("pino", "#ff3355"))
     ]
     for label, arr, color, width in series:
         energy = 0.5 * np.sum(arr ** 2, axis=-1) * dx
@@ -607,40 +672,43 @@ def plot_energy_conservation(truth, preds, grid):
             )
         )
     fig.update_layout(
-        title="Total Kinetic Energy Decay E(t) = ½ ∫ u(x,t)² dx",
-        xaxis_title="time t [s]",
-        yaxis_title="kinetic energy E(t)",
-        height=430,
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="#080d18",
-        font=dict(color="#cbd5e1"),
-        xaxis=dict(gridcolor="#1a263d"),
-        yaxis=dict(gridcolor="#1a263d"),
+        title=dict(
+            text="KINETIC ENERGY DISSIPATION // E(t) = ½ ∫ u(x,t)² dx",
+            font=dict(family="Chakra Petch, sans-serif", size=14, color="#e8f0fa"),
+        ),
+        xaxis_title="TIME t [s]",
+        yaxis_title="ENERGY E(t)",
+        height=420,
+        paper_bgcolor="#050911",
+        plot_bgcolor="#04070d",
+        font=dict(color="#b7cae0", family="IBM Plex Mono", size=11),
+        xaxis=dict(gridcolor="#132033"),
+        yaxis=dict(gridcolor="#132033"),
         hovermode="x unified",
     )
     return fig
 
 
-def field_heatmap(field, grid, title, colorscale="RdBu", midpoint=0):
+def field_heatmap(field, grid, title, colorscale=None, midpoint=0):
     fig = go.Figure(
         go.Heatmap(
             x=grid,
             y=t,
             z=field,
-            colorscale=colorscale,
+            colorscale=colorscale or SCHLIEREN_SCALE,
             zmid=midpoint,
             colorbar_title="u",
-            hovertemplate="x=%{x:.3f}<br>t=%{y:.3f}<br>value=%{z:.5f}<extra></extra>",
+            hovertemplate="x=%{x:.3f}<br>t=%{y:.3f}<br>val=%{z:.5f}<extra></extra>",
         )
     )
     fig.update_layout(
-        title=title,
-        xaxis_title="space x [rad]",
-        yaxis_title="time t [s]",
-        height=450,
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="#080d18",
-        font=dict(color="#cbd5e1"),
+        title=dict(text=title, font=dict(family="Chakra Petch, sans-serif", size=14, color="#e8f0fa")),
+        xaxis_title="SPACE x [rad]",
+        yaxis_title="TIME t [s]",
+        height=440,
+        paper_bgcolor="#050911",
+        plot_bgcolor="#04070d",
+        font=dict(color="#b7cae0", family="IBM Plex Mono", size=11),
     )
     return fig
 
@@ -657,29 +725,29 @@ def predict_all(u0, grid, viscosity):
 
 
 # ---------------------------------------------------------------------------
-# SIDEBAR: FLIGHT & PHYSICS CONTROLS
+# SIDEBAR: FLIGHT DECK & BOUNDARY PARAMETERS
 # ---------------------------------------------------------------------------
 with st.sidebar:
-    st.markdown("## ◈ Physics & Flight Controls")
-    st.caption("Adjust fluid properties and initial wave geometry. Every slider updates the live PDE solver.")
+    st.markdown("### ⌖ CONTROL PARAMETERS")
+    st.caption("LIVE PDE SOLVER & NEURAL SURROGATE INPUTS")
 
-    st.markdown("##### 01 · Initial Wave Field")
-    seed = st.number_input("Random-state seed", 0, 100000, 7, help="Reproducible Fourier coefficients.")
+    st.markdown("`[01] INITIAL WAVEFORM`")
+    seed = st.number_input("Seed ID", 0, 100000, 7, help="Reproducible Fourier coefficients.")
     ic_kind = st.selectbox(
-        "Wave family",
+        "Initial field family",
         ["Random Fourier mixture", "Single harmonic wave", "Localized wave packet", "Dual-frequency wave"],
     )
-    modes = st.slider("Spectral complexity K", 1, 8, 5, help="Number of Fourier harmonic modes.")
-    amplitude = st.slider("Wave amplitude A", 0.10, 1.20, 0.60, 0.05, help="Initial peak velocity scale.")
+    modes = st.slider("Fourier modes K", 1, 8, 5, help="Spectral complexity of starting wave.")
+    amplitude = st.slider("Peak amplitude A", 0.10, 1.20, 0.60, 0.05, help="Initial velocity magnitude.")
 
-    st.markdown("##### 02 · Fluid & Grid Regime")
-    viscosity = st.slider("Kinematic viscosity ν", 0.005, 0.050, 0.010, 0.001, help="Fluid friction / damping.")
+    st.markdown("`[02] FLUID & DISCRETIZATION`")
+    viscosity = st.slider("Viscosity ν", 0.005, 0.050, 0.010, 0.001, help="Kinematic viscosity (damping).")
     resolution = st.select_slider("Spatial grid Nₓ", options=[32, 64, 96, 128], value=64)
 
-    st.markdown("##### 03 · 3D Viewport")
-    spotlight = st.selectbox("3D spotlight field", ["Numerical reference", "CNN", "FNO", "PINO"])
-    camera_preset = st.selectbox("Camera angle", ["Isometric orbit", "Shockwave profile", "Spectral top-down"])
-    auto_rotate = st.toggle("Enable 3D auto-orbit", value=True)
+    st.markdown("`[03] 3D CHAMBER VIEWPORT`")
+    spotlight = st.selectbox("Primary 3D channel", ["Numerical reference", "CNN", "FNO", "PINO"])
+    camera_preset = st.selectbox("Camera preset", ["Isometric orbit", "Shockwave profile", "Spectral top-down"])
+    auto_rotate = st.toggle("3D orbital sweep", value=True)
 
     dx_side = 2 * np.pi / resolution
     re_side = max(amplitude, 1e-6) * (2 * np.pi) / viscosity
@@ -687,12 +755,12 @@ with st.sidebar:
     st.markdown("---")
     st.markdown(
         f"""
-        <div class="sidebar-telemetry">
-          <div><span class="status-dot"></span><b>COMPUTE NODE ONLINE</b></div>
-          <div>DEVICE: {str(device).upper()} · FP32</div>
-          <div>DOMAIN: [0, 2π) · Δx={dx_side:.4f}</div>
-          <div>REYNOLDS PROXY: {re_side:.1f}</div>
-          <div>DIFFUSION TIME τ: {tau_diff:.0f} s</div>
+        <div class="sidebar-hud">
+          <div><span class="pulse-dot"></span><b>NODE: NOMINAL</b></div>
+          <div>COMPUTE : {str(device).upper()} · FP32</div>
+          <div>DOMAIN  : [0, 2π) · Δx={dx_side:.4f}</div>
+          <div>REYNOLDS: Re* = {re_side:.1f}</div>
+          <div>DIFF τ  : {tau_diff:.0f} s</div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -711,34 +779,38 @@ if st.session_state.get("input_signature") != signature:
 u0 = st.session_state.u0
 
 # ---------------------------------------------------------------------------
-# HERO HEADER
+# AEROSPACE HUD HEADER
 # ---------------------------------------------------------------------------
 st.markdown(
     f"""
-<div class="hero">
-  <div class="eyebrow">Computational Fluid Dynamics // Physics-Informed Neural Operator Lab</div>
-  <h1>PINO-FNO Nonlinear Dynamics Console</h1>
-  <p>
-    A real-time scientific simulation lab comparing a classical finite-volume PDE solver against
-    <b>Fourier Neural Operators (FNO)</b> and <b>Physics-Informed Neural Operators (PINO)</b>
-    on the 1D Viscous Burgers' Equation—the foundational prototype for shockwave and fluid turbulence dynamics.
-  </p>
-  <span class="badge badge-live">● SOLVER READY</span>
-  <span class="badge">PDE: uₜ + u·uₓ = ν·uₓₓ</span>
-  <span class="badge">SPECTRAL rFFT OPERATOR</span>
-  <span class="badge">PINO RESIDUAL LOSS</span>
-  <span class="badge">DEVICE: {str(device).upper()}</span>
+<div class="hud-header">
+  <div class="hud-top-row">
+    <div class="hud-sys-id">SYS // PINO-FNO-01 · NONLINEAR FLUID DYNAMICS &amp; SPECTRAL OPERATOR LAB</div>
+    <div>BOUNDARY: PERIODIC [0, 2π) &nbsp;|&nbsp; INTEGRATOR: SSP-RK2 &nbsp;|&nbsp; DEVICE: {str(device).upper()}</div>
+  </div>
+  <div class="hud-title">1D VISCOUS BURGERS // NEURAL OPERATOR TELEMETRY</div>
+  <div class="hud-sub">
+    Coupled computational fluid dynamics workbench comparing a classical shock-capturing PDE solver against
+    <b>Fourier Neural Operators (FNO)</b> and <b>Physics-Informed Neural Operators (PINO)</b> in real time.
+  </div>
+  <div class="spec-bar">
+    <div class="spec-cell spec-nominal">● SOLVER ONLINE</div>
+    <div class="spec-cell"><span>PDE</span>∂u/∂t + u·∂u/∂x = ν·∂²u/∂x²</div>
+    <div class="spec-cell"><span>FLUX</span>RUSANOV + CENTERED DIFFUSION</div>
+    <div class="spec-cell"><span>OPERATOR</span>rFFT → COMPLEX WEIGHTS → irFFT</div>
+    <div class="spec-cell"><span>CONSTRAINT</span>DIFFERENTIABLE PDE RESIDUAL</div>
+  </div>
 </div>
 """,
     unsafe_allow_html=True,
 )
 
 lab_tab, learn_tab = st.tabs(
-    ["01 · 3D SIMULATION & TELEMETRY LAB", "02 · PHYSICS & AI BRIEFING (HOW IT WORKS)"]
+    ["[01] 3D TELEMETRY & SIMULATION CHAMBER", "[02] PHYSICS SPECIFICATION & ARCHITECTURE"]
 )
 
 # ===========================================================================
-# TAB 1: 3D SIMULATION & TELEMETRY LAB
+# TAB 1: 3D TELEMETRY & SIMULATION CHAMBER
 # ===========================================================================
 with lab_tab:
     preview = solve_burgers(u0, viscosity, x, t)
@@ -746,27 +818,28 @@ with lab_tab:
     dx = 2 * np.pi / resolution
     re_proxy = speed * (2 * np.pi) / viscosity
     regime_label = (
-        "Shock-dominated" if re_proxy > 350 else ("Balanced regime" if re_proxy > 150 else "Viscosity-smoothed")
+        "SHOCK-DOMINATED" if re_proxy > 350 else ("TRANSITIONAL" if re_proxy > 150 else "DIFFUSION-DAMPED")
     )
+    peak_grad = float(np.max(np.abs(np.gradient(preview, dx, axis=-1))))
 
-    st.markdown('<div class="kicker">Live Parameterized Telemetry</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-tag">▸ LIVE FLUID REGIME TELEMETRY</div>', unsafe_allow_html=True)
     stat_cols = st.columns(5)
-    stat_cols[0].metric("Space-Time Grid", f"{resolution} × {len(t)}", f"Δx = {dx:.4f} rad", delta_color="off")
-    stat_cols[1].metric("Viscosity ν", f"{viscosity:.3f}", "fluid damping", delta_color="off")
-    stat_cols[2].metric("Peak Velocity |u₀|", f"{speed:.3f}", "initial energy scale", delta_color="off")
-    stat_cols[3].metric("Reynolds Proxy Re*", f"{re_proxy:.1f}", regime_label, delta_color="off")
-    stat_cols[4].metric("Spectral Modes K", str(modes), "rFFT basis", delta_color="off")
+    stat_cols[0].metric("GRID MATRIX", f"{resolution} × {len(t)}", f"Δx = {dx:.4f} rad", delta_color="off")
+    stat_cols[1].metric("VISCOSITY ν", f"{viscosity:.3f}", "kinematic damping", delta_color="off")
+    stat_cols[2].metric("REYNOLDS Re*", f"{re_proxy:.1f}", regime_label, delta_color="off")
+    stat_cols[3].metric("MAX SHOCK |uₓ|", f"{peak_grad:.2f}", "steepest gradient", delta_color="off")
+    stat_cols[4].metric("SPECTRAL MODES", f"K = {modes}", f"peak |u₀| = {speed:.2f}", delta_color="off")
 
     if viscosity != 0.01 or resolution != 64 or ic_kind != "Random Fourier mixture":
         st.info(
-            "Out-of-Distribution Extrapolation Mode: parameters differ from the primary training regime "
-            "(ν = 0.010, Nₓ = 64, Random Fourier mixture). The numerical solver remains exact; neural models are tested on unseen physics."
+            "EXTRAPOLATION REGIME ACTIVE: Parameters differ from the primary training envelope "
+            "(ν=0.010, Nₓ=64, Random Fourier mixture). Numerical solver remains exact; neural models are evaluated out-of-distribution."
         )
 
-    selected_field, selected_title = preview, "3D SPACE-TIME MANIFOLD // Numerical PDE Reference"
+    selected_field, selected_title = preview, "CH-01 // 3D SPACE-TIME MANIFOLD [NUMERICAL REFERENCE]"
     if "predictions" in st.session_state and spotlight != "Numerical reference":
         selected_field = st.session_state.predictions[spotlight.lower()]
-        selected_title = f"3D SPACE-TIME MANIFOLD // {spotlight.upper()} Neural Operator"
+        selected_title = f"CH-01 // 3D SPACE-TIME MANIFOLD [{spotlight.upper()} SURROGATE]"
 
     col_3d, col_water = st.columns([1.45, 1.0])
     with col_3d:
@@ -776,51 +849,49 @@ with lab_tab:
             config={"displaylogo": False, "scrollZoom": True},
         )
         st.markdown(
-            '<div class="explain-box"><b>How to read this 3D surface:</b> Space <i>x</i> runs left-to-right, '
-            "time <i>t</i> moves forward, and height is wave velocity <i>u(x,t)</i>. Notice how taller wave peaks "
-            "travel faster than troughs, causing the wave front to steepen into a sharp <b>shock ridge</b>—just like "
-            "a sonic boom before fluid viscosity smooths it out.</div>",
+            '<div class="lab-note"><b>// LAB NOTE — 3D MANIFOLD:</b> Space <i>x</i> runs left-to-right, time <i>t</i> '
+            "advances into the chamber, and height/color is fluid velocity <i>u(x,t)</i>. Faster wave crests overtake "
+            "slower troughs to form sharp <b>shock ridges</b> (amber/crimson) before viscosity damps them.</div>",
             unsafe_allow_html=True,
         )
     with col_water:
         st.plotly_chart(
-            plot_3d_waterfall(selected_field, x, "3D SHOCKWAVE EVOLUTION // Time-Slice Ribbons"),
+            plot_3d_waterfall(selected_field, x, "CH-02 // 3D SHOCKWAVE WATERFALL [10 TIME SLICES]"),
             width="stretch",
             config={"displaylogo": False, "scrollZoom": True},
         )
         st.markdown(
-            '<div class="explain-box"><b>Time-slice waterfall:</b> Nine snapshots from <i>t = 0.0 s</i> (cyan) '
-            "to <i>t = 1.0 s</i> (rose). This isolates how the smooth initial profile self-steepens and loses energy "
-            "under viscous diffusion.</div>",
+            '<div class="lab-note"><b>// LAB NOTE — TIME SLICES:</b> Ten discrete snapshots from <i>t = 0.00 s</i> '
+            "(cyan) to <i>t = 1.00 s</i> (crimson), isolating wave steepening and viscous energy decay.</div>",
             unsafe_allow_html=True,
         )
 
-    terminal(
+    telemetry_bus(
         [
-            f"[GRID] Nₓ={resolution} // Δx={dx:.6f} rad // periodic boundary u(0,t)=u(2π,t)",
-            f"[INITIAL] family={ic_kind} // modes K={modes} // amplitude A={amplitude:.2f}",
-            f"[FLUID REGIME] ν={viscosity:.3f} // Reynolds proxy Re*={re_proxy:.2f} ({regime_label})",
-            "[NUMERICAL SOLVER] Rusanov shock-capturing flux + centered diffusion + SSP-RK2",
-            "[NEURAL OPERATOR] rFFT → complex mode multiplication → irFFT + PDE residual check",
-            "[STATUS] Ready for coupled numerical vs AI inference",
+            f"DISCRETIZATION  Nₓ={resolution} // Δx={dx:.6f} rad // periodic BC u(0,t)=u(2π,t)",
+            f"INITIAL STATE   family={ic_kind} // K={modes} // amplitude A={amplitude:.2f}",
+            f"FLOW REGIME     ν={viscosity:.3f} // Re*={re_proxy:.2f} ({regime_label}) // max|∂u/∂x|={peak_grad:.3f}",
+            "SOLVER KERNEL   Rusanov shock-capturing flux + centered diffusion + SSP-RK2",
+            "NEURAL KERNEL   rFFT → spectral complex weights → irFFT + Burgers PDE residual audit",
+            "BUS STATUS      READY FOR SYNCHRONIZED NUMERICAL + NEURAL EXECUTION",
         ]
     )
 
     if not checkpoint_ready:
-        st.warning("Model checkpoints not found. Train first with `py -3.13 scripts/train_all.py --mode quick`.")
+        st.warning("Checkpoints missing. Run `py -3.13 scripts/train_all.py --mode quick` to train.")
     else:
-        run = st.button("▸ EXECUTE COUPLED NUMERICAL + NEURAL OPERATOR PIPELINE", type="primary", width="stretch")
+        run = st.button("▸ EXECUTE COUPLED SOLVER + NEURAL OPERATOR PIPELINE", type="primary", width="stretch")
         pred_signature = signature + (float(viscosity),)
         if run:
-            with st.status("Executing coupled numerical and neural pipeline…", expanded=True) as status:
-                st.write("1/4 · Integrating 1D Viscous Burgers' PDE with SSP-RK2 numerical solver…")
+            with st.status("EXECUTING COUPLED SOLVER + NEURAL OPERATOR PIPELINE…", expanded=True) as status:
+                st.write("STEP 1/4 · Integrating 1D Viscous Burgers PDE via SSP-RK2 numerical solver…")
                 st.session_state.truth = solve_burgers(u0, viscosity, x, t)
-                st.write("2/4 · Running CNN local-stencil baseline…")
-                st.write("3/4 · Transforming initial field through FNO & PINO Fourier spectral layers…")
+                st.write("STEP 2/4 · Evaluating CNN local-stencil baseline…")
+                st.write("STEP 3/4 · Executing FNO & PINO Fourier spectral forward passes…")
                 st.session_state.predictions = predict_all(u0, x, viscosity)
-                st.write("4/4 · Differentiating predicted fields to audit Burgers PDE residual…")
+                st.write("STEP 4/4 · Computing finite-difference derivatives for PDE residual audit…")
                 st.session_state.prediction_signature = pred_signature
-                status.update(label="Coupled simulation and neural inference complete", state="complete", expanded=False)
+                status.update(label="PIPELINE EXECUTION COMPLETE — TELEMETRY UPDATED", state="complete", expanded=False)
 
         if "predictions" in st.session_state and st.session_state.get("prediction_signature") == pred_signature:
             truth = st.session_state.truth
@@ -846,30 +917,24 @@ with lab_tab:
             pino_r = next(r["PDE residual"] for r in rows if r["Model"] == "PINO")
             change = 100 * (fno_r - pino_r) / max(fno_r, 1e-12)
 
-            st.markdown('<div class="kicker">Accuracy & Physics Consistency Audit</div>', unsafe_allow_html=True)
+            st.markdown('<div class="section-tag">▸ VERIFICATION &amp; PHYSICS RESIDUAL AUDIT</div>', unsafe_allow_html=True)
             res_cols = st.columns(3)
-            res_cols[0].metric("Best Trajectory Fit", best_fit["Model"], f"Relative L2: {best_fit['Relative L2']:.4f}", delta_color="off")
-            res_cols[1].metric("Highest Physics Consistency", best_physics["Model"], f"PDE Residual: {best_physics['PDE residual']:.3e}", delta_color="off")
+            res_cols[0].metric("BEST TRAJECTORY FIT", best_fit["Model"], f"Rel L2 = {best_fit['Relative L2']:.4f}", delta_color="off")
+            res_cols[1].metric("LOWEST PDE RESIDUAL", best_physics["Model"], f"R = {best_physics['PDE residual']:.3e}", delta_color="off")
             res_cols[2].metric(
-                "PINO vs FNO Residual",
+                "PINO vs FNO RESIDUAL",
                 f"{abs(change):.1f}%",
-                "lower physics violation" if change >= 0 else "higher residual",
+                "lower PDE violation" if change >= 0 else "higher residual",
                 delta_color="normal" if change >= 0 else "inverse",
             )
 
-            # Live Time-Evolution Scanner
-            st.markdown("### ⌖ Live Cross-Section & Virtual Sensor Probe")
-            st.markdown(
-                '<div class="explain-box"><b>What this does:</b> Scrub through simulation time <i>t</i> and move the '
-                "red virtual sensor along the pipe <i>x</i>. Compare how closely CNN, FNO, and PINO track the true "
-                "shockwave at any exact coordinate.</div>",
-                unsafe_allow_html=True,
-            )
+            # Live Cross-Section & Virtual Probe
+            st.markdown('<div class="section-tag">▸ LIVE CROSS-SECTION &amp; VIRTUAL SENSOR PROBE</div>', unsafe_allow_html=True)
             sc_left, sc_right = st.columns([1.3, 1])
             with sc_left:
-                time_value = st.slider("Simulation time t", 0.0, 1.0, 0.50, 0.05, format="t = %.2f s", key="trajectory_time")
+                time_value = st.slider("Timestamp t", 0.0, 1.0, 0.50, 0.05, format="t = %.2f s", key="trajectory_time")
             with sc_right:
-                probe_value = st.slider("Virtual sensor x", 0.0, float(2 * np.pi), float(np.pi), float(dx), format="x = %.3f rad", key="sensor_position")
+                probe_value = st.slider("Sensor coordinate x", 0.0, float(2 * np.pi), float(np.pi), float(dx), format="x = %.3f rad", key="sensor_position")
 
             frame = int(np.argmin(np.abs(t - time_value)))
             probe = int(np.argmin(np.abs(x - probe_value)))
@@ -879,12 +944,12 @@ with lab_tab:
                 go.Scatter(
                     x=x,
                     y=truth[frame],
-                    name="Numerical Truth",
-                    line={"color": "#10b981", "width": 3.5},
+                    name="NUMERICAL TRUTH",
+                    line={"color": "#00ff9d", "width": 3.5},
                     hovertemplate="x=%{x:.3f}<br>truth=%{y:.6f}<extra></extra>",
                 )
             )
-            colors = {"cnn": "#f59e0b", "fno": "#22d3ee", "pino": "#8b5cf6"}
+            colors = {"cnn": "#ffb000", "fno": "#00e5ff", "pino": "#ff3355"}
             for name, data in preds.items():
                 line.add_trace(
                     go.Scatter(
@@ -895,93 +960,122 @@ with lab_tab:
                         hovertemplate=f"x=%{{x:.3f}}<br>{name.upper()}=%{{y:.6f}}<extra></extra>",
                     )
                 )
-            line.add_vline(x=float(x[probe]), line_dash="dot", line_color="#f43f5e", annotation_text="sensor probe")
+            line.add_vline(x=float(x[probe]), line_dash="dot", line_color="#ff3355", annotation_text="PROBE")
             line.update_layout(
-                title=f"Wave Cross-Section at t = {t[frame]:.2f} s",
-                xaxis_title="space x [rad]",
-                yaxis_title="velocity u(x,t)",
-                height=420,
+                title=dict(
+                    text=f"CROSS-SECTION TELEMETRY // t = {t[frame]:.2f} s",
+                    font=dict(family="Chakra Petch, sans-serif", size=14, color="#e8f0fa"),
+                ),
+                xaxis_title="SPACE x [rad]",
+                yaxis_title="VELOCITY u(x, t)",
+                height=410,
                 hovermode="x unified",
-                paper_bgcolor="rgba(0,0,0,0)",
-                plot_bgcolor="#080d18",
-                font=dict(color="#cbd5e1"),
-                xaxis=dict(gridcolor="#1a263d"),
-                yaxis=dict(gridcolor="#1a263d"),
+                paper_bgcolor="#050911",
+                plot_bgcolor="#04070d",
+                font=dict(color="#b7cae0", family="IBM Plex Mono", size=11),
+                xaxis=dict(gridcolor="#132033"),
+                yaxis=dict(gridcolor="#132033"),
             )
             st.plotly_chart(line, width="stretch", config={"displaylogo": False})
 
             sensor_cols = st.columns(4)
-            sensor_cols[0].metric("Truth Sensor", f"{truth[frame, probe]:+.5f}", f"x={x[probe]:.2f}, t={t[frame]:.2f}", delta_color="off")
-            sensor_cols[1].metric("CNN Sensor", f"{preds['cnn'][frame, probe]:+.5f}", f"err {abs(preds['cnn'][frame, probe] - truth[frame, probe]):.2e}", delta_color="off")
-            sensor_cols[2].metric("FNO Sensor", f"{preds['fno'][frame, probe]:+.5f}", f"err {abs(preds['fno'][frame, probe] - truth[frame, probe]):.2e}", delta_color="off")
-            sensor_cols[3].metric("PINO Sensor", f"{preds['pino'][frame, probe]:+.5f}", f"err {abs(preds['pino'][frame, probe] - truth[frame, probe]):.2e}", delta_color="off")
+            sensor_cols[0].metric("TRUTH PROBE", f"{truth[frame, probe]:+.5f}", f"x={x[probe]:.2f}, t={t[frame]:.2f}", delta_color="off")
+            sensor_cols[1].metric("CNN PROBE", f"{preds['cnn'][frame, probe]:+.5f}", f"Δ = {abs(preds['cnn'][frame, probe] - truth[frame, probe]):.2e}", delta_color="off")
+            sensor_cols[2].metric("FNO PROBE", f"{preds['fno'][frame, probe]:+.5f}", f"Δ = {abs(preds['fno'][frame, probe] - truth[frame, probe]):.2e}", delta_color="off")
+            sensor_cols[3].metric("PINO PROBE", f"{preds['pino'][frame, probe]:+.5f}", f"Δ = {abs(preds['pino'][frame, probe] - truth[frame, probe]):.2e}", delta_color="off")
 
-            # 3D & Spectral Multi-View Diagnostics
-            st.markdown("### ◈ 3D Diagnostics, Spectral Cascade & Conservation")
+            # 3D Multi-Channel Diagnostics
+            st.markdown('<div class="section-tag">▸ 3D INSTRUMENTATION &amp; SPECTRAL DIAGNOSTICS</div>', unsafe_allow_html=True)
             diag_tabs = st.tabs(
                 [
                     "3D ERROR TOPOLOGY",
+                    "3D SHOCK GRADIENT |∂u/∂x|",
                     "3D SPECTRAL CASCADE (rFFT)",
                     "ENERGY CONSERVATION",
                     "3D DUAL VIEWPORT",
-                    "2D HEATMAPS",
+                    "2D SCHLIEREN MAPS",
                 ]
             )
 
             with diag_tabs[0]:
-                err_model = st.radio("Select model for 3D error surface", ["CNN", "FNO", "PINO"], horizontal=True)
+                err_model = st.radio("Error channel", ["CNN", "FNO", "PINO"], horizontal=True)
                 err_field = np.abs(preds[err_model.lower()] - truth)
                 st.plotly_chart(
                     plot_3d_manifold(
                         err_field,
                         x,
-                        f"3D ERROR TOPOLOGY // |{err_model} − Truth|",
+                        f"3D ERROR TOPOLOGY // |{err_model} − TRUTH|",
                         camera_preset,
                         False,
-                        ERROR_SCALE,
-                        "absolute error |Δu|",
-                        height=520,
+                        THERMAL_ERROR_SCALE,
+                        "abs error |Δu|",
+                        height=500,
                     ),
                     width="stretch",
                     config={"displaylogo": False, "scrollZoom": True},
                 )
                 st.markdown(
-                    '<div class="explain-box"><b>Why spikes appear:</b> A flat dark floor means zero error. '
-                    "Notice how errors cluster along steep <b>shockwave fronts</b> where velocity changes rapidly. "
-                    "CNN struggles most here because it only sees local neighbors, while FNO/PINO see global wavelengths.</div>",
+                    '<div class="lab-note"><b>// LAB NOTE — ERROR TOPOLOGY:</b> A flat black floor indicates zero error. '
+                    "Glowing ridges appear where velocity changes rapidly along shock fronts. CNN exhibits the largest error spikes "
+                    "due to its local receptive field, while FNO/PINO track global wave propagation.</div>",
                     unsafe_allow_html=True,
                 )
 
             with diag_tabs[1]:
-                spec_choice = st.radio("Select field for 3D Fourier spectrum", ["Numerical Truth", "CNN", "FNO", "PINO"], horizontal=True)
-                spec_data = truth if spec_choice == "Numerical Truth" else preds[spec_choice.lower()]
+                grad_choice = st.radio("Gradient channel", ["Numerical Truth", "CNN", "FNO", "PINO"], horizontal=True)
+                grad_src = truth if grad_choice == "Numerical Truth" else preds[grad_choice.lower()]
+                grad_field = np.abs(np.gradient(grad_src, dx, axis=-1))
                 st.plotly_chart(
-                    plot_3d_spectral_cascade(spec_data, x, f"3D SPECTRAL ENERGY CASCADE // {spec_choice}"),
+                    plot_3d_manifold(
+                        grad_field,
+                        x,
+                        f"3D SHOCK-GRADIENT TENSOR // |∂u/∂x| [{grad_choice.upper()}]",
+                        camera_preset,
+                        False,
+                        SHOCK_GRAD_SCALE,
+                        "|∂u/∂x|",
+                        height=500,
+                    ),
                     width="stretch",
                     config={"displaylogo": False, "scrollZoom": True},
                 )
                 st.markdown(
-                    '<div class="explain-box"><b>Aerospace/Turbulence insight (Energy Cascade):</b> Using Fast Fourier Transform (rFFT), '
-                    "we decompose the wave into spatial frequencies <i>k</i>. As the wave steepens into a shock, energy spills from "
-                    "low frequencies (<i>k=1..5</i>) into high frequencies—exactly why FNO operates in frequency space!</div>",
+                    '<div class="lab-note"><b>// LAB NOTE — SHOCK DETECTION:</b> Measures spatial steepness <i>|∂u/∂x|</i> '
+                    "across the entire space-time domain. Razor-sharp glowing peaks pinpoint the exact coordinates where "
+                    "nonlinear advection compresses the wave into a shockwave.</div>",
                     unsafe_allow_html=True,
                 )
 
             with diag_tabs[2]:
-                st.plotly_chart(plot_energy_conservation(truth, preds, x), width="stretch", config={"displaylogo": False})
+                spec_choice = st.radio("FFT channel", ["Numerical Truth", "CNN", "FNO", "PINO"], horizontal=True)
+                spec_data = truth if spec_choice == "Numerical Truth" else preds[spec_choice.lower()]
+                st.plotly_chart(
+                    plot_3d_spectral_cascade(spec_data, x, f"3D SPECTRAL ENERGY CASCADE (rFFT) // {spec_choice.upper()}"),
+                    width="stretch",
+                    config={"displaylogo": False, "scrollZoom": True},
+                )
                 st.markdown(
-                    '<div class="explain-box"><b>Conservation law check:</b> In a viscous fluid with no external forcing, '
-                    "total kinetic energy <i>E(t) = ½ ∫ u² dx</i> must decay smoothly due to friction (viscosity ν). "
-                    "If a model's energy curve jumps upward or drifts away from the emerald Truth curve, it is violating energy conservation.</div>",
+                    '<div class="lab-note"><b>// LAB NOTE — FREQUENCY CASCADE:</b> Computed via Fast Fourier Transform (rFFT). '
+                    "As a shockwave sharpens over time, kinetic energy transfers from low wavenumbers (<i>k=1..5</i>) into "
+                    "high-frequency modes—demonstrating why Fourier-space neural operators excel on nonlinear PDEs.</div>",
                     unsafe_allow_html=True,
                 )
 
             with diag_tabs[3]:
+                st.plotly_chart(plot_energy_conservation(truth, preds, x), width="stretch", config={"displaylogo": False})
+                st.markdown(
+                    '<div class="lab-note"><b>// LAB NOTE — CONSERVATION LAW:</b> In an unforced viscous fluid, total '
+                    "kinetic energy <i>E(t) = ½ ∫ u² dx</i> must decay monotonically due to viscosity ν. Deviations from the "
+                    "emerald Truth curve reveal non-physical energy injection or over-damping.</div>",
+                    unsafe_allow_html=True,
+                )
+
+            with diag_tabs[4]:
                 dual_choice = st.selectbox("Compare Numerical Reference against:", ["PINO", "FNO", "CNN"])
                 d1, d2 = st.columns(2)
                 with d1:
                     st.plotly_chart(
-                        plot_3d_manifold(truth, x, "NUMERICAL REFERENCE (Ground Truth)", camera_preset, False, height=490),
+                        plot_3d_manifold(truth, x, "NUMERICAL REFERENCE [GROUND TRUTH]", camera_preset, False, height=480),
                         width="stretch",
                         config={"displaylogo": False, "scrollZoom": True},
                     )
@@ -990,26 +1084,26 @@ with lab_tab:
                         plot_3d_manifold(
                             preds[dual_choice.lower()],
                             x,
-                            f"{dual_choice} NEURAL SURROGATE",
+                            f"{dual_choice} NEURAL OPERATOR",
                             camera_preset,
                             False,
-                            height=490,
+                            height=480,
                         ),
                         width="stretch",
                         config={"displaylogo": False, "scrollZoom": True},
                     )
 
-            with diag_tabs[4]:
-                hm_choice = st.radio("Heatmap view", ["Numerical Reference", "CNN", "FNO", "PINO", "Absolute Error"], horizontal=True)
+            with diag_tabs[5]:
+                hm_choice = st.radio("Schlieren channel", ["Numerical Reference", "CNN", "FNO", "PINO", "Absolute Error"], horizontal=True)
                 if hm_choice == "Absolute Error":
-                    hm_err_m = st.radio("Error target", ["CNN", "FNO", "PINO"], horizontal=True, key="hm_err")
+                    hm_err_m = st.radio("Error model", ["CNN", "FNO", "PINO"], horizontal=True, key="hm_err")
                     hm_data = np.abs(preds[hm_err_m.lower()] - truth)
-                    st.plotly_chart(field_heatmap(hm_data, x, f"{hm_err_m} Absolute Error", "Magma", None), width="stretch")
+                    st.plotly_chart(field_heatmap(hm_data, x, f"{hm_err_m} ABSOLUTE ERROR MAP", THERMAL_ERROR_SCALE, None), width="stretch")
                 else:
                     hm_data = truth if hm_choice == "Numerical Reference" else preds[hm_choice.lower()]
-                    st.plotly_chart(field_heatmap(hm_data, x, f"{hm_choice} Space-Time Field"), width="stretch")
+                    st.plotly_chart(field_heatmap(hm_data, x, f"{hm_choice.upper()} SPACE-TIME FIELD"), width="stretch")
 
-            st.markdown("#### Quantitative Error & Physics Residual Table")
+            st.markdown('<div class="section-tag">▸ QUANTITATIVE ACCURACY &amp; RESIDUAL LOG</div>', unsafe_allow_html=True)
             st.dataframe(
                 pd.DataFrame(rows).style.format(
                     {"Relative L2": "{:.5f}", "PDE residual": "{:.5e}", "IC error": "{:.5e}"}
@@ -1019,15 +1113,15 @@ with lab_tab:
             )
 
             # Performance Benchmark
-            st.markdown("### ⚡ Solver vs Neural Operator Speed Benchmark")
+            st.markdown('<div class="section-tag">▸ SOLVER VS NEURAL OPERATOR SPEEDUP BENCHMARK</div>', unsafe_allow_html=True)
             st.markdown(
-                '<div class="explain-box"><b>Why AI surrogates matter:</b> Traditional CFD solvers must march '
-                "through tiny time steps (limited by the CFL stability condition). A trained Neural Operator predicts "
-                "the entire space-time trajectory in a single vectorized GPU/CPU pass.</div>",
+                '<div class="lab-note"><b>// LAB NOTE — COMPUTE SPEEDUP:</b> Classical numerical solvers must obey the '
+                "CFL stability limit and step sequentially through time. Neural operators evaluate an entire batch of "
+                "trajectories in a single parallel tensor pass.</div>",
                 unsafe_allow_html=True,
             )
             workload = st.radio("Benchmark workload", ["Single case", "Batch of 32 cases"], horizontal=True)
-            if st.button("⚡ MEASURE SOLVER VS AI SPEEDUP", width="stretch"):
+            if st.button("RUN WALL-CLOCK SPEEDUP BENCHMARK", width="stretch"):
                 count = 1 if workload == "Single case" else 32
                 batch = np.stack(
                     [
@@ -1058,26 +1152,29 @@ with lab_tab:
 
             if "timing" in st.session_state:
                 timing = st.session_state.timing
-                labels = ["Numerical solver", "CNN", "FNO", "PINO"]
+                labels = ["NUMERICAL SOLVER", "CNN", "FNO", "PINO"]
                 keys = ["numerical_solver", "cnn", "fno", "pino"]
                 values = [timing[k]["mean_time"] for k in keys]
                 bar = go.Figure(
                     go.Bar(
                         x=labels,
                         y=values,
-                        marker_color=["#475569", "#f59e0b", "#22d3ee", "#8b5cf6"],
+                        marker_color=["#475569", "#ffb000", "#00e5ff", "#00ff9d"],
                         text=[f"{v:.5f}s" for v in values],
                         textposition="outside",
                     )
                 )
                 bar.update_layout(
-                    title="Measured Wall-Clock Computation Time",
-                    yaxis_title="seconds (lower is faster)",
-                    height=400,
-                    paper_bgcolor="rgba(0,0,0,0)",
-                    plot_bgcolor="#080d18",
-                    font=dict(color="#cbd5e1"),
-                    yaxis=dict(gridcolor="#1a263d"),
+                    title=dict(
+                        text="MEASURED WALL-CLOCK EXECUTION TIME (LOWER IS FASTER)",
+                        font=dict(family="Chakra Petch, sans-serif", size=14, color="#e8f0fa"),
+                    ),
+                    yaxis_title="SECONDS",
+                    height=390,
+                    paper_bgcolor="#050911",
+                    plot_bgcolor="#04070d",
+                    font=dict(color="#b7cae0", family="IBM Plex Mono", size=11),
+                    yaxis=dict(gridcolor="#132033"),
                 )
                 st.plotly_chart(bar, width="stretch")
                 timing_rows = [
@@ -1115,120 +1212,113 @@ with lab_tab:
 
 
 # ===========================================================================
-# TAB 2: PHYSICS & AI BRIEFING (APPROACHABLE + TECHNICAL)
+# TAB 2: PHYSICS SPECIFICATION & ARCHITECTURE
 # ===========================================================================
 with learn_tab:
-    st.markdown('<div class="kicker">Executive & Scientific Briefing</div>', unsafe_allow_html=True)
-    st.header("How Physics-Informed Neural Operators Work")
+    st.markdown('<div class="section-tag">▸ SYSTEM ARCHITECTURE &amp; METHODOLOGY</div>', unsafe_allow_html=True)
     st.markdown(
-        "Standard AI learns purely from data—if it has never seen a scenario, it can output physically impossible results. "
-        "Here, we combine **operator learning in Fourier frequency space** with **differentiable fluid mechanics** so the AI "
-        "learns the underlying physical law itself."
+        "Classical CFD solvers integrate Partial Differential Equations step-by-step. This workbench trains "
+        "**Fourier Neural Operators (FNO)** to map an initial velocity field directly to its full space-time solution, "
+        "and augments training with a **differentiable PDE residual constraint (PINO)** so outputs obey fluid mechanics."
     )
 
     c1, c2, c3 = st.columns(3)
-    pipeline_cards = [
+    cards = [
         (
-            "01 // NUMERICAL GROUND TRUTH",
-            "Simulate the Physics",
-            "A classical finite-volume solver (Rusanov flux + SSP-RK2) integrates the Burgers PDE step-by-step to produce exact reference trajectories.",
+            "STAGE 01 // NUMERICAL TRUTH",
+            "Finite-Volume Integrator",
+            "Solves the 1D Viscous Burgers PDE using Rusanov shock-capturing flux, centered viscous diffusion, and SSP-RK2 time-stepping to generate ground-truth trajectories.",
         ),
         (
-            "02 // FOURIER NEURAL OPERATOR",
-            "Learn in Frequency Space",
-            "Instead of local pixel convolutions, FNO transforms the wave via rFFT, multiplies key frequency modes with complex weights, and reconstructs the entire future in one pass.",
+            "STAGE 02 // SPECTRAL OPERATOR",
+            "Fourier Neural Operator",
+            "Projects spatial fields into Fourier space (rFFT), applies learned complex-valued weights to retained frequency modes, and reconstructs the entire trajectory via irFFT in one pass.",
         ),
         (
-            "03 // DIFFERENTIABLE PDE LOSS",
-            "Enforce Conservation Laws",
-            "PINO differentiates its own predicted surface (uₜ, uₓ, uₓₓ) and plugs it back into the Burgers equation. Any violation adds a physics residual penalty.",
+            "STAGE 03 // PHYSICS CONSTRAINT",
+            "Physics-Informed (PINO)",
+            "Differentiates the network's predicted 3D manifold (uₜ, uₓ, uₓₓ) and substitutes it back into the Burgers PDE—penalizing any violation of fluid physics during training.",
         ),
     ]
-    for col, (eyebrow, title, body) in zip((c1, c2, c3), pipeline_cards):
+    for col, (tag, title, body) in zip((c1, c2, c3), cards):
         with col:
             st.markdown(
-                f'<div class="card"><div class="eyebrow">{eyebrow}</div><h3>{title}</h3><p>{body}</p></div>',
+                f'<div class="lab-card"><div class="section-tag" style="margin:0">{tag}</div><h3>{title}</h3><p>{body}</p></div>',
                 unsafe_allow_html=True,
             )
 
-    st.markdown("#### The Governing Law: 1D Viscous Burgers' Equation")
+    st.markdown('<div class="section-tag">▸ GOVERNING EQUATION — 1D VISCOUS BURGERS PDE</div>', unsafe_allow_html=True)
     eq_col, plain_col = st.columns([1.15, 1])
     with eq_col:
         st.latex(
-            r"\underbrace{u_t}_{\text{Time Evolution}} + \underbrace{u\,u_x}_{\text{Nonlinear Advection (Shockwave)}} = \underbrace{\nu\,u_{xx}}_{\text{Viscous Diffusion (Damping)}}"
+            r"\underbrace{\frac{\partial u}{\partial t}}_{\text{Unsteady Rate}} + \underbrace{u \frac{\partial u}{\partial x}}_{\text{Nonlinear Advection (Shock)}} = \underbrace{\nu \frac{\partial^2 u}{\partial x^2}}_{\text{Viscous Diffusion}}"
         )
         st.markdown(
-            '<div class="formula">'
-            "PDE RESIDUAL:  R(x,t) = uₜ + u·uₓ − ν·uₓₓ<br>"
-            "PHYSICS LOSS:  L_physics = mean( R(x,t)² )<br>"
-            "TOTAL LOSS:    L = λ_data·L_data + λ_ic·L_ic + λ_phys·L_physics"
+            '<div class="formula-box">'
+            "PDE RESIDUAL :  R(x,t) = ∂u/∂t + u·∂u/∂x − ν·∂²u/∂x²<br>"
+            "PHYSICS LOSS :  L_phys = mean( R(x,t)² )<br>"
+            "OBJECTIVE    :  L_total = λ_data·L_data + λ_ic·L_ic + λ_phys·L_phys"
             "</div>",
             unsafe_allow_html=True,
         )
     with plain_col:
         st.markdown(
-            '<div class="explain-box">'
-            "<b>Why aerospace & fluid engineers use this equation:</b><br>"
-            "Burgers' equation is the 1D prototype of the full <b>Navier–Stokes equations</b>. "
-            "It captures the exact tug-of-war between <b>nonlinear advection</b> (faster fluid overtaking slower fluid to form a shockwave) "
-            "and <b>viscous diffusion</b> (fluid friction smoothing sharp cliffs).<br><br>"
-            "<b>The AI trick:</b> When <i>R(x,t) = 0</i>, the neural network has obeyed the laws of fluid dynamics."
+            '<div class="lab-note">'
+            "<b>// AEROSPACE SIGNIFICANCE:</b><br>"
+            "Burgers' equation is the 1D prototype of the <b>Navier–Stokes equations</b>. "
+            "It captures the exact competition between <b>nonlinear steepening</b> (faster fluid overtaking slower fluid to form a shockwave) "
+            "and <b>viscous dissipation</b> (friction smoothing the shock front).<br><br>"
+            "<b>// VERIFICATION:</b> When <i>R(x,t) → 0</i>, the neural surrogate satisfies the physical conservation law."
             "</div>",
             unsafe_allow_html=True,
         )
 
-    st.markdown("#### Why FNO & PINO Beat Standard CNNs")
+    st.markdown('<div class="section-tag">▸ MODEL ARCHITECTURE COMPARISON</div>', unsafe_allow_html=True)
     arch_cols = st.columns(3)
     archs = [
         (
             "BASELINE // CNN",
-            "Local Stencil Vision",
-            "A 2D CNN only sees immediate neighboring grid points through small 3×3 kernels. When waves propagate fast across the domain, local receptive fields struggle to capture global shock interactions.",
+            "Local Stencil Convolutions",
+            "Operates strictly on local 3×3 neighborhoods. Struggles when high-speed shockwaves propagate across the full periodic domain.",
         ),
         (
             "SPECTRAL // FNO",
-            "Global Fourier Modes",
-            "FNO maps the wave into frequency space (rFFT), where every point interacts globally. It is naturally resolution-invariant—able to infer on finer grids than it was trained on.",
+            "Global Frequency Mixing",
+            "Performs convolution in Fourier space via rFFT, granting an instant global receptive field and natural resolution invariance.",
         ),
         (
             "HYBRID // PINO",
-            "Spectral + Physics-Informed",
-            "PINO keeps FNO's global spectral architecture and adds a differentiable PDE residual check during training, forcing predictions to respect conservation and smoothness.",
+            "Spectral + PDE Residual",
+            "Retains FNO's global spectral capacity while enforcing the Burgers PDE residual directly in the loss function.",
         ),
     ]
     for col, (tag, title, body) in zip(arch_cols, archs):
         with col:
             st.markdown(
-                f'<div class="card"><div class="eyebrow">{tag}</div><h3>{title}</h3><p>{body}</p></div>',
+                f'<div class="lab-card"><div class="section-tag" style="margin:0">{tag}</div><h3>{title}</h3><p>{body}</p></div>',
                 unsafe_allow_html=True,
             )
 
-    with st.expander("Technical Vocabulary Decoder (Plain-English Reference)", expanded=True):
+    with st.expander("TECHNICAL GLOSSARY // QUICK REFERENCE", expanded=True):
         v1, v2 = st.columns(2)
         with v1:
             st.markdown(
                 """
-- **Partial Differential Equation (PDE):** A mathematical law linking rates of change across space and time.
-- **Operator Learning:** Learning a mapping between *entire functions* (initial wave → full space-time field), not just single numbers.
-- **Reynolds Proxy ($Re^* = UL/\\nu$):** Ratio of inertial forces to viscous friction. High $Re^*$ creates sharp shock fronts; low $Re^*$ creates smooth decay.
+- **Partial Differential Equation (PDE):** Mathematical law governing how a physical field evolves in space and time.
+- **Operator Learning:** Learning a map between *functions* (initial profile → full space-time manifold), not just scalar values.
+- **Reynolds Proxy ($Re^* = UL/\\nu$):** Ratio of inertial forces to viscous friction. Higher $Re^*$ produces sharper shockwaves.
 """
             )
         with v2:
             st.markdown(
                 """
-- **Spectral Convolution (rFFT):** Decomposing a signal into pure sine/cosine waves so the network learns how frequencies interact.
-- **PDE Residual ($R$):** The numerical error left over when plugging an AI prediction back into the real physics equation.
-- **CFL Condition:** A stability speed limit that forces classical solvers to take tiny time steps—which neural operators bypass.
+- **Spectral Convolution (rFFT):** Transforming waves into spatial frequencies so the network learns global mode interactions.
+- **PDE Residual ($R$):** Quantitative measure of how much an AI prediction violates the governing equation.
+- **CFL Condition:** Numerical stability speed limit that forces classical solvers to take tiny time steps.
 """
             )
 
-    st.markdown(
-        '<div class="notice"><b>Scientific Precision:</b> PINO does not replace the need for governing equations—it learns an approximate '
-        "solution operator for a parameterized PDE family while using the known physical law as an active training constraint.</div>",
-        unsafe_allow_html=True,
-    )
-
 st.markdown(
-    '<div class="footer">PINO-FNO // NONLINEAR DYNAMICS & SPECTRAL TELEMETRY CONSOLE // REAL PDE SOLVER + ACTUAL NEURAL WEIGHTS</div>',
+    '<div class="footer">SYS//PINO-FNO-01 · NONLINEAR FLUID DYNAMICS &amp; SPECTRAL TELEMETRY CONSOLE · REAL PDE SOLVER + PYTORCH SURROGATES</div>',
     unsafe_allow_html=True,
 )
